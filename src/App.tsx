@@ -11,6 +11,7 @@ import { CommandTerminal } from './components/CommandTerminal';
 export const App: React.FC = () => {
   const [mode, setMode] = useState<'title' | 'playing'>('title');
   const [audioEnabled, setAudioEnabled] = useState(false);
+  const [musicEnabled, setMusicEnabled] = useState(true);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [dossierOpen, setDossierOpen] = useState(false);
 
@@ -77,6 +78,21 @@ export const App: React.FC = () => {
       return next;
     });
   }, []);
+
+  const toggleMusic = useCallback(() => {
+    setMusicEnabled((prev) => {
+      const next = !prev;
+      if (next && !audioEnabled) {
+        setAudioEnabled(true);
+        soundEngine.setMusicEnabled(true);
+        soundEngine.setEnabled(true);
+      } else {
+        soundEngine.setMusicEnabled(next);
+        soundEngine.playSwitch();
+      }
+      return next;
+    });
+  }, [audioEnabled]);
 
   const launchDrone = useCallback(() => {
     setMode('playing');
@@ -270,12 +286,14 @@ export const App: React.FC = () => {
         <>
           <GameHud
             audioEnabled={audioEnabled}
+            musicEnabled={musicEnabled}
             telemetry={telemetry}
             activeZone={activeZone}
             discoveredIds={discoveredIds}
             exploredProjectsCount={exploredProjectsCount}
             futureUnlocked={futureUnlocked}
             onToggleAudio={toggleAudio}
+            onToggleMusic={toggleMusic}
             onOpenTerminal={() => {
               soundEngine.playSwitch();
               setTerminalOpen(true);

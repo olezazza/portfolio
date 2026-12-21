@@ -4,6 +4,7 @@ import {
   FileText,
   Home,
   Lock,
+  Music,
   Sparkles,
   Terminal,
   Volume2,
@@ -14,12 +15,14 @@ import { DroneTelemetry } from '../three/WorldCanvas';
 
 interface GameHudProps {
   audioEnabled: boolean;
+  musicEnabled: boolean;
   telemetry: DroneTelemetry;
   activeZone: WorldZone | null;
   discoveredIds: Set<string>;
   exploredProjectsCount: number;
   futureUnlocked: boolean;
   onToggleAudio: () => void;
+  onToggleMusic: () => void;
   onOpenTerminal: () => void;
   onOpenDossier: () => void;
   onReturnTitle: () => void;
@@ -31,12 +34,14 @@ interface GameHudProps {
 
 export const GameHud: React.FC<GameHudProps> = ({
   audioEnabled,
+  musicEnabled,
   telemetry,
   activeZone,
   discoveredIds,
   exploredProjectsCount,
   futureUnlocked,
   onToggleAudio,
+  onToggleMusic,
   onOpenTerminal,
   onOpenDossier,
   onReturnTitle,
@@ -114,9 +119,19 @@ export const GameHud: React.FC<GameHudProps> = ({
         <div className="hud-controls-row hud-interactive">
           <button
             type="button"
+            className={`hw-btn ${audioEnabled && musicEnabled ? 'is-active' : ''}`}
+            onClick={onToggleMusic}
+            title={audioEnabled && musicEnabled ? 'Mute relaxing music' : 'Play relaxing music'}
+          >
+            <Music size={14} />
+            <span>{audioEnabled && musicEnabled ? 'MUSIC' : 'MUTE'}</span>
+          </button>
+
+          <button
+            type="button"
             className={`hw-btn ${audioEnabled ? 'is-active' : ''}`}
             onClick={onToggleAudio}
-            title="Toggle sound effects"
+            title="Toggle all sound & music"
           >
             {audioEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
           </button>

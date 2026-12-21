@@ -59,10 +59,6 @@ export const SPECIMENS: ProjectSpecimen[] = [
       'Originated as the open-source CLI scoring tool (erovnulebi-calculator2026), then rebuilt into a full web platform with user accounts, admissions scoring logic, and ongoing product iterations. Production repo is private.',
     stack: ['Web Platform', 'Scoring Engine', 'User Accounts', 'CLI Origin', 'Georgia EdTech'],
     liveUrl: 'https://sheniuni.ge',
-    secondaryGithubUrl: {
-      label: 'Origin CLI Repo',
-      url: 'https://github.com/olezazza/erovnulebi-calculator2026',
-    },
   },
   {
     id: 'ochopintre',

@@ -31,7 +31,7 @@ export const TitleBriefing: React.FC<TitleBriefingProps> = ({
             onClick={onToggleAudio}
           >
             {audioEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
-            <span>{audioEnabled ? 'SFX ON' : 'SFX'}</span>
+            <span>{audioEnabled ? 'MUSIC ON' : 'MUSIC'}</span>
           </button>
         </div>
       </div>
